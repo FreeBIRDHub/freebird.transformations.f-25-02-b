@@ -1,0 +1,92 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_25.02.b,,GEN,FREEBIRD,R_F_25.02.b,R_F_25.02.b,Generating F_25.02.b - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Type of collateral obtained (II),"Update TableCube
+set
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM,
+CLLTRL_OBTND_TKNG_PSSSSN_NMBR = CLLTRL_OBTND_TKNG_PSSSSN_NMBR,
+CRRYNG_AMNT = CRRYNG_AMNT,
+TM_SNC_INTL_RCGNTN = TM_SNC_INTL_RCGNTN,
+HLD_SL_INDCTR = HLD_SL_INDCTR;",,2026-03-01,9999-12-31
+R_F_25.02.b_ALL,,GEN,FREEBIRD,R_F_25.02.b_ALL,R_F_25.02.b_ALL,Generating common rules for F_25.02.b - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Type of collateral obtained (II),"Select * -- Template 25.02 shall be reported by institutions that exceed the relevant threshold specified in Commission Implementing Regulation (EU) 2024/3117
+where
+FNRP_RPRTNG_SCHM = FNRP_RPRTNG_SCHM_1;",,2026-03-01,9999-12-31
+R_F_25.02.b_C0040,,GEN,FREEBIRD,R_F_25.02.b_C0040,R_F_25.02.b_C0040,Generating F_25.02.b - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Carrying amount,"Select *
+where
+CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_25.02.b_C0070,,GEN,FREEBIRD,R_F_25.02.b_C0070,R_F_25.02.b_C0070,Generating F_25.02.b - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Vintage: Recognition in balance sheet for: <= 2 years: Carrying amount,"Update DataPointCube
+set
+TM_SNC_INTL_RCGNTN = TM_INTRVL_27
+where
+TM_SNC_INTL_RCGNTN = TM_INTRVL_27
+and CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_25.02.b_C0100,,GEN,FREEBIRD,R_F_25.02.b_C0100,R_F_25.02.b_C0100,Generating F_25.02.b - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Vintage: Recognition in balance sheet for: > 2 years <= 5 years: Carrying amount,"Update DataPointCube
+set
+TM_SNC_INTL_RCGNTN = TM_INTRVL_29
+where
+TM_SNC_INTL_RCGNTN = TM_INTRVL_29
+and CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_25.02.b_C0130,,GEN,FREEBIRD,R_F_25.02.b_C0130,R_F_25.02.b_C0130,Generating F_25.02.b - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Vintage: Recognition in balance sheet for: > 5 years: Carrying amount,"Update DataPointCube
+set
+TM_SNC_INTL_RCGNTN = TM_INTRVL_37
+where
+TM_SNC_INTL_RCGNTN = TM_INTRVL_37
+and CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_25.02.b_C0160,,GEN,FREEBIRD,R_F_25.02.b_C0160,R_F_25.02.b_C0160,Generating F_25.02.b - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Vintage: Recognition in balance sheet for: Of which:  Non-current assets held-for-sale: Carrying amount,"Update DataPointCube
+set
+HLD_SL_INDCTR = HLD_SL_INDCTR_1
+where
+CRRYNG_AMNT > 0
+and HLD_SL_INDCTR = HLD_SL_INDCTR_1;",,2026-03-01,9999-12-31
+R_F_25.02.b_R0120,,GEN,FREEBIRD,R_F_25.02.b_R0120,R_F_25.02.b_R0120,Generating F_25.02.b - Number of Collateral obtained by taking possession,"Update DataPointCube
+set
+TYP_ACCNTNG_ITM  = TYP_ACCNTNG_ITM_36,
+CLLTRL_OBTND_TKNG_PSSSSN_NMBR = 
+sum
+(
+count (
+select distinct (INSTRMNT_ID,
+SCRTY_EXCHNG_TRDBL_DRVTV_ID))
+where
+(INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_511, TYP_INSTRMNT_512, TYP_INSTRMNT_522, TYP_INSTRMNT_1202, TYP_INSTRMNT_1022, TYP_INSTRMNT_1023,TYP_INSTRMNT_140, TYP_INSTRMNT_51, TYP_INSTRMNT_2)
+and
+BLNC_SHT_RCGNSD_FNNCL_ASST_INSTRMNT_TKN_PSSSSN_TYP = ABSTRCT_INSTRMNT_RL_TYP_50)
+or
+(
+SCRTY_EXCHNG_TRDBL_DRVTV_TYP in (SCRTY_EXCHNG_TRDBL_DRVTV_TYP_6, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_11, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_14, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_13, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_5)
+and
+SCRTY_PSTN_BLNC_SHT_RCGNSD_TYP = SCRTY_PSTN_BLNC_SHT_RCGNSD_TYP_1
+)
++
+NMBR_INVSTMNT_PRPRTY_TKN_PSSSSN
+);",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_25.02.b_OL__TYP_ACCNTNG_ITM_36_INSTRMNT_RL__INSTRMNT_ID,,GEN,FREEBIRD,Populate Instrument identifier (INSTRMNT_ID) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.b,INSTRMNT_ID,Populate Instrument identifier (INSTRMNT_ID) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.b,"	@lineage(dependencies={""INSTRMNT_RL.INSTRMNT_ID""})
+	def INSTRMNT_ID(self):
+		return self.INSTRMNT_RL.INSTRMNT_ID
+",,,
+BIRD_EX_VALUE__F_25.02.b_OL__TYP_ACCNTNG_ITM_36_INSTRMNT_RL__TM_SNC_INTL_RCGNTN,,GEN,FREEBIRD,Populate Time since initial recognition (TM_SNC_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.b,TM_SNC_INTL_RCGNTN,Populate Time since initial recognition (TM_SNC_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.b,"	@lineage(dependencies={""INSTRMNT_RL.TM_SNC_INTL_RCGNTN""})
+	def TM_SNC_INTL_RCGNTN(self):
+		return self.INSTRMNT_RL.TM_SNC_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.b_OL__TYP_ACCNTNG_ITM_36_INSTRMNT_RL__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.b,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.b,"	@lineage(dependencies={""INSTRMNT_RL.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INSTRMNT_RL.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.b_OL__TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN__TM_SNC_INTL_RCGNTN,,GEN,FREEBIRD,Populate Time since initial recognition (TM_SNC_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.b,TM_SNC_INTL_RCGNTN,Populate Time since initial recognition (TM_SNC_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.b,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.TM_SNC_INTL_RCGNTN""})
+	def TM_SNC_INTL_RCGNTN(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.TM_SNC_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.b_OL__TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.b,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.b,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.b_OL__TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN__TM_SNC_INTL_RCGNTN,,GEN,FREEBIRD,Populate Time since initial recognition (TM_SNC_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.b,TM_SNC_INTL_RCGNTN,Populate Time since initial recognition (TM_SNC_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.b,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN.TM_SNC_INTL_RCGNTN""})
+	def TM_SNC_INTL_RCGNTN(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN.TM_SNC_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.b_OL__TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.b,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.b,"	@lineage(dependencies={""LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.b_OL__TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN__SCRTY_EXCHNG_TRDBL_DRVTV_ID,,GEN,FREEBIRD,Populate Security and exchange tradable derivative identifier (SCRTY_EXCHNG_TRDBL_DRVTV_ID) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.b,SCRTY_EXCHNG_TRDBL_DRVTV_ID,Populate Security and exchange tradable derivative identifier (SCRTY_EXCHNG_TRDBL_DRVTV_ID) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.b,"	@lineage(dependencies={""SCRTY_EXCHNG_TRDBL_DRVTV.SCRTY_EXCHNG_TRDBL_DRVTV_ID""})
+	def SCRTY_EXCHNG_TRDBL_DRVTV_ID(self):
+		return self.SCRTY_EXCHNG_TRDBL_DRVTV.SCRTY_EXCHNG_TRDBL_DRVTV_ID
+",,,
